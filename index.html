@@ -3,47 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Niyodushima — Portfolio</title>
+  <title>PFMS — Personal Finance Management</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>Niyodushima</h1>
-    <p>Full‑stack developer • Data‑driven problem solver • Builder</p>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <h1>PFMS Dashboard</h1>
+    <p>Track your income and expenses</p>
   </header>
 
-  <section id="projects">
-    <h2>Featured projects</h2>
-    <ul>
-      <li><a href="https://github.com/niyodushima/ayateke-hr-platform">Ayateke HR Platform</a> — Staff management</li>
-      <li><a href="https://github.com/niyodushima/ayateke-backend">Ayateke Backend</a> — API backend</li>
-      <li><a href="https://github.com/niyodushima/xostream">Xostream</a> — Streaming app</li>
-      <li><a href="https://github.com/niyodushima/Firebase-Studio">Firebase Studio</a> — Next.js starter</li>
-    </ul>
+  <section id="form-section">
+    <h2>Add Transaction</h2>
+    <form id="transaction-form">
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <select id="category">
+        <option>Food</option>
+        <option>Rent</option>
+        <option>Transport</option>
+        <option>Savings</option>
+        <option>Entertainment</option>
+        <option>Other</option>
+      </select>
+
+      <input type="number" id="amount" placeholder="Amount" required />
+      <input type="text" id="note" placeholder="Note" />
+
+      <button type="submit">Add</button>
+    </form>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I build full‑stack apps, adapt modern frameworks to legacy environments, and document reproducible workflows.</p>
+  <section id="chart-section">
+    <h2>Monthly Summary</h2>
+    <canvas id="summaryChart"></canvas>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      GitHub: <a href="https://github.com/niyodushima">github.com/niyodushima</a><br />
-      LinkedIn: <a href="https://linkedin.com/in/">Add your profile</a><br />
-      Email: add your email
-    </p>
-  </section>
-
-  <footer>
-    <small>© <span id="year"></span> Niyodushima</small>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
